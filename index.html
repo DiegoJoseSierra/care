@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CARE | Certificaciones Profesionales CertiProf</title>
 <meta name="description" content="CARE — Certificaciones profesionales CertiProf: ISO 27001, ISO 9001, ISO 22301, ISO 42001, Ciberseguridad, Lean Six Sigma, Scrum, Blockchain e Inteligencia Artificial.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://diegojosesierra.github.io/care/">
+<meta property="og:title" content="CARE | Certificaciones Profesionales CertiProf">
+<meta property="og:description" content="Certifícate en ISO 27001, Ciberseguridad, IA, Lean Six Sigma y más. Cursos 100% online con insignia oficial CertiProf.">
+<meta property="og:image" content="https://diegojosesierra.github.io/care/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_GT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CARE | Certificaciones Profesionales CertiProf">
+<meta name="twitter:description" content="Certifícate en ISO 27001, Ciberseguridad, IA, Lean Six Sigma y más. Cursos 100% online con insignia oficial CertiProf.">
+<meta name="twitter:image" content="https://diegojosesierra.github.io/care/img/og-image.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -109,6 +123,9 @@
   .card:hover::before{opacity:1}
   .icon{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.55rem;margin-bottom:18px;
         background:linear-gradient(135deg,rgba(34,225,255,.16),rgba(138,106,255,.16));border:1px solid rgba(34,225,255,.2)}
+  .badge{width:100px;height:100px;margin-bottom:16px;display:block;
+         filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:transform .3s}
+  .card:hover .badge{transform:scale(1.08) rotate(-2deg)}
   .card h3{font-size:1.1rem;margin-bottom:10px;font-weight:600}
   .card p{color:var(--muted);font-size:.92rem;line-height:1.65;margin-bottom:16px}
   .pill{display:inline-block;font-size:.71rem;font-weight:700;padding:5px 13px;border-radius:50px;margin:0 6px 8px 0;letter-spacing:.5px}
@@ -202,6 +219,15 @@
   footer{padding:38px 6%;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);line-height:1.9}
   footer b{color:var(--silver);letter-spacing:2px}
 
+  nav a.active{color:var(--cyan)}
+  .to-top{position:fixed;bottom:26px;left:26px;z-index:99;width:50px;height:50px;border-radius:14px;cursor:pointer;
+          background:rgba(15,28,50,.8);backdrop-filter:blur(10px);border:1px solid rgba(34,225,255,.35);color:var(--cyan);
+          display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(14px);
+          transition:opacity .3s,transform .3s,visibility .3s,border-color .2s}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(34,225,255,.25)}
+  .to-top svg{width:22px;height:22px}
+
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
   .reveal.on{opacity:1;transform:none}
 
@@ -265,56 +291,56 @@
   <div class="cat-title">🛡️ Seguridad de la Información y Normas ISO</div>
   <div class="grid">
     <div class="card reveal">
-      <div class="icon">🛡️</div>
+      <img class="badge" src="img/iso27001-foundation.webp" alt="Insignia CertiProf ISO 27001 Foundation" loading="lazy">
       <span class="pill pill-a">ISO/IEC 27001</span><span class="pill pill-b">Foundation</span>
       <h3>ISO 27001 Foundation</h3>
       <p>Fundamentos de los Sistemas de Gestión de Seguridad de la Información: principios, requisitos y controles.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">⚙️</div>
+      <img class="badge" src="img/iso27001-lead-implementer.webp" alt="Insignia CertiProf ISO 27001 Lead Implementer" loading="lazy">
       <span class="pill pill-a">ISO/IEC 27001</span><span class="pill pill-b">Lead Implementer</span>
       <h3>ISO 27001 Lead Implementer</h3>
       <p>Planifica, implementa y mantén un SGSI eficaz en cualquier organización, de principio a fin.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">🔍</div>
+      <img class="badge" src="img/iso27001-lead-auditor.webp" alt="Insignia CertiProf ISO 27001 Lead Auditor" loading="lazy">
       <span class="pill pill-a">ISO/IEC 27001</span><span class="pill pill-b">Lead Auditor</span>
       <h3>ISO 27001 Lead Auditor</h3>
       <p>Técnicas de auditoría de Sistemas de Gestión de Seguridad de la Información según ISO 19011 e ISO 17021.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">✅</div>
+      <img class="badge" src="img/iso9001-lead-auditor.webp" alt="Insignia CertiProf ISO 9001:2015 Lead Auditor" loading="lazy">
       <span class="pill pill-a">ISO 9001:2015</span><span class="pill pill-b">Lead Auditor</span>
       <h3>ISO 9001:2015 Lead Auditor</h3>
       <p>Audita Sistemas de Gestión de Calidad y lidera procesos de mejora continua y conformidad.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">🔄</div>
+      <img class="badge" src="img/iso22301-foundation.webp" alt="Insignia CertiProf ISO 22301 Foundation" loading="lazy">
       <span class="pill pill-a">ISO 22301</span><span class="pill pill-b">Foundation</span>
       <h3>Fundamentos ISO 22301 — Continuidad del Negocio</h3>
       <p>Prepara a tu organización para responder y recuperarse ante interrupciones del negocio.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">🖥️</div>
+      <img class="badge" src="img/iso20000-lead-auditor.webp" alt="Insignia CertiProf ISO 20000 Lead Auditor" loading="lazy">
       <span class="pill pill-a">ISO/IEC 20000</span><span class="pill pill-b">Lead Auditor</span>
       <h3>ISO 20000 Lead Auditor</h3>
       <p>Auditoría de Sistemas de Gestión de Servicios de TI: calidad y conformidad de servicios tecnológicos.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">🧠</div>
+      <img class="badge" src="img/iso42001-foundation.webp" alt="Insignia CertiProf ISO/IEC 42001 Foundation" loading="lazy">
       <span class="pill pill-a">ISO/IEC 42001</span><span class="pill pill-b">Foundation</span>
       <h3>ISO/IEC 42001 Foundation</h3>
       <p>Fundamentos del Sistema de Gestión de Inteligencia Artificial: gobernanza y uso responsable de la IA.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">🔐</div>
+      <img class="badge" src="img/cybersecurity.webp" alt="Insignia CertiProf Lead Cybersecurity Professional" loading="lazy">
       <span class="pill pill-a">LCSPC™</span><span class="pill pill-b">Ciberseguridad</span>
       <h3>Lead Cybersecurity Professional</h3>
       <p>Liderazgo en ciberseguridad: gestión de riesgos, marcos de referencia y protección de activos digitales.</p>
@@ -328,21 +354,21 @@
   <div class="cat-title">🤖 Inteligencia Artificial y Tecnología</div>
   <div class="grid">
     <div class="card reveal">
-      <div class="icon">✨</div>
+      <img class="badge" src="img/ia-generativa.webp" alt="Insignia CertiProf Inteligencia Artificial Generativa" loading="lazy">
       <span class="pill pill-a">GAIPC™</span><span class="pill pill-b">IA Generativa</span>
       <h3>Inteligencia Artificial Generativa</h3>
       <p>Domina los fundamentos de la IA generativa y su aplicación profesional y empresarial.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">⚖️</div>
+      <img class="badge" src="img/riesgos-ia.webp" alt="Insignia CertiProf Gestión de Riesgos de IA" loading="lazy">
       <span class="pill pill-a">IA</span><span class="pill pill-b">Gestión de Riesgos</span>
       <h3>Gestión de Riesgos de Inteligencia Artificial</h3>
       <p>Identifica, evalúa y mitiga los riesgos asociados al uso de sistemas de inteligencia artificial.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">⛓️</div>
+      <img class="badge" src="img/blockchain.webp" alt="Insignia CertiProf Blockchain Professional" loading="lazy">
       <span class="pill pill-a">Blockchain</span><span class="pill pill-b">Professional</span>
       <h3>Blockchain</h3>
       <p>Tecnología blockchain, contratos inteligentes y sus aplicaciones empresariales en el mundo real.</p>
@@ -356,35 +382,35 @@
   <div class="cat-title">📊 Lean Six Sigma y Agilidad</div>
   <div class="grid">
     <div class="card reveal">
-      <div class="icon">⚪</div>
+      <img class="badge" src="img/lss-white.webp" alt="Insignia CertiProf Lean Six Sigma White Belt" loading="lazy">
       <span class="pill pill-a">Lean Six Sigma</span><span class="pill pill-b">White Belt</span>
       <h3>Lean Six Sigma White Belt</h3>
       <p>Introducción a la mejora de procesos: conceptos básicos de Lean y Six Sigma.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">🟡</div>
+      <img class="badge" src="img/lss-yellow.webp" alt="Insignia CertiProf Lean Six Sigma Yellow Belt" loading="lazy">
       <span class="pill pill-a">Lean Six Sigma</span><span class="pill pill-b">Yellow Belt</span>
       <h3>Lean Six Sigma Yellow Belt</h3>
       <p>Participa en proyectos de mejora y aplica herramientas de análisis y reducción de desperdicios.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">🟢</div>
+      <img class="badge" src="img/lss-green.webp" alt="Insignia CertiProf Lean Six Sigma Green Belt" loading="lazy">
       <span class="pill pill-a">Lean Six Sigma</span><span class="pill pill-b">Green Belt</span>
       <h3>Lean Six Sigma Green Belt</h3>
       <p>Lidera proyectos de mejora de procesos aplicando la metodología DMAIC y análisis estadístico.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">⚫</div>
+      <img class="badge" src="img/lss-black.webp" alt="Insignia CertiProf Lean Six Sigma Black Belt" loading="lazy">
       <span class="pill pill-a">Lean Six Sigma</span><span class="pill pill-b">Black Belt</span>
       <h3>Lean Six Sigma Black Belt</h3>
       <p>Nivel experto: dirige programas de mejora estratégica y mentoriza equipos Green y Yellow Belt.</p>
       <a class="card-link" href="#contacto">Más información →</a>
     </div>
     <div class="card reveal">
-      <div class="icon">📋</div>
+      <img class="badge" src="img/scrum-po.webp" alt="Insignia CertiProf Scrum Product Owner" loading="lazy">
       <span class="pill pill-a">Scrum</span><span class="pill pill-b">Product Owner</span>
       <h3>Scrum Product Owner</h3>
       <p>Maximiza el valor del producto: gestión del backlog, priorización y trabajo con equipos ágiles.</p>
@@ -540,6 +566,10 @@
   <svg viewBox="0 0 32 32"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.7c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5c-1.3-2-2-4.4-2-6.8C3.1 8.9 8.9 3.1 16 3.1S28.9 8.9 28.9 16 23.1 28.5 16 28.5zm7-9.4c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.5-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.7-.5z"/></svg>
 </a>
 
+<button class="to-top" id="toTop" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <footer>
   <b>CARE</b> · © 2026 Todos los derechos reservados · Cursos oficiales de preparación CertiProf®<br>
   CEO: Mónica Carolina Carcamo Recinos · Atención al cliente: +502 5867 2107
@@ -560,6 +590,21 @@
     panel.classList.add('active');
     panel.querySelectorAll('.reveal').forEach(el => el.classList.add('on'));
   }));
+
+  // Botón volver arriba
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+
+  // Resaltar en el menú la sección visible (scrollspy)
+  const navLinks = [...document.querySelectorAll('nav ul a[href^="#"]')];
+  const secObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) secObs.observe(s); });
 
   // El formulario abre WhatsApp (atención al cliente) con el mensaje listo
   function enviarWhatsApp(ev){
