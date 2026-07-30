@@ -228,6 +228,118 @@
   .to-top:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(34,225,255,.25)}
   .to-top svg{width:22px;height:22px}
 
+
+  /* ================= BOTÓN PALPITANTE ================= */
+  .launch-band{padding:70px 6%;text-align:center;position:relative}
+  .launch-band h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:700;margin-bottom:10px}
+  .launch-band p{color:var(--muted);margin-bottom:34px}
+  .launch-btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:22px 42px;border:none;cursor:pointer;
+     border-radius:60px;background:var(--grad);color:#04101e;font-family:'Space Grotesk',sans-serif;font-weight:700;
+     font-size:clamp(1rem,2.2vw,1.25rem);box-shadow:0 0 0 1px rgba(34,225,255,.5),0 14px 40px rgba(47,123,255,.45);
+     animation:beat 2.2s ease-in-out infinite;transition:transform .2s}
+  .launch-btn:hover{transform:scale(1.05)}
+  .launch-btn:active{transform:scale(.98)}
+  .launch-btn .rk{font-size:1.4em;animation:hover-rocket 2.2s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}8%{transform:scale(1.055)}16%{transform:scale(1)}24%{transform:scale(1.035)}32%{transform:scale(1)}}
+  @keyframes hover-rocket{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .launch-btn::before,.launch-btn::after{content:'';position:absolute;inset:-2px;border-radius:60px;
+     border:2px solid rgba(34,225,255,.55);animation:ring 2.4s ease-out infinite;pointer-events:none}
+  .launch-btn::after{animation-delay:1.2s}
+  @keyframes ring{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.35);opacity:0}}
+
+  /* ================= EXPERIENCIA ESPACIAL ================= */
+  .space{position:fixed;inset:0;z-index:1000;background:#02060f;display:none;overflow:hidden}
+  .space.open{display:block}
+  #spaceCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .space-ui{position:absolute;inset:0;pointer-events:none}
+  .space-ui > *{pointer-events:auto}
+
+  .space-close,.space-skip{position:absolute;top:20px;border-radius:12px;cursor:pointer;font-family:inherit;
+     background:rgba(10,22,40,.75);backdrop-filter:blur(10px);border:1px solid rgba(34,225,255,.3);color:var(--text);
+     font-size:.9rem;font-weight:600;transition:border-color .2s,background .2s}
+  .space-close:hover,.space-skip:hover{border-color:var(--cyan);background:rgba(15,32,58,.9)}
+  .space-close{right:20px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+  .space-skip{right:76px;height:44px;padding:0 18px}
+  .space-skip.hide{display:none}
+
+  .space-title{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:min(470px,92vw);
+     text-align:center;padding:15px 22px;border-radius:20px;background:rgba(6,16,32,.72);
+     backdrop-filter:blur(12px);border:1px solid rgba(34,225,255,.22);
+     pointer-events:none;opacity:0;transition:opacity .5s ease}
+  .space-title.show{opacity:1}
+  .space-title.pos-left{left:26px;transform:translateY(-50%);top:50%;width:min(330px,40vw);text-align:left}
+  .space-title.pos-right{left:auto;right:26px;transform:translateY(-50%);top:50%;width:min(330px,40vw);text-align:left}
+  .space-title h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.2rem,3vw,1.9rem);font-weight:700;margin-bottom:8px}
+  .space-title h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .space-title p{color:var(--muted);font-size:.92rem}
+
+  .space-filters{position:absolute;bottom:26px;left:0;right:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+     padding:0 16px;pointer-events:none;opacity:0;transition:opacity .6s ease}
+  .space-filters.show{opacity:1}
+  .sf{pointer-events:auto;padding:10px 18px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:600;
+      background:rgba(10,22,40,.8);backdrop-filter:blur(10px);border:1px solid rgba(146,180,216,.2);color:var(--muted);transition:all .2s}
+  .sf:hover{color:#fff;border-color:rgba(34,225,255,.5)}
+  .sf.on{background:var(--grad);color:#04101e;border-color:transparent}
+
+  .orb{position:absolute;top:0;left:0;width:78px;height:78px;border-radius:50%;padding:0;cursor:pointer;
+       background:radial-gradient(circle at 50% 40%,rgba(15,32,58,.9),rgba(4,12,24,.9));
+       border:1px solid rgba(34,225,255,.35);will-change:transform,opacity;
+       transition:opacity .35s ease,box-shadow .25s ease,border-color .25s ease}
+  .orb img{width:100%;height:100%;border-radius:50%;display:block;pointer-events:none}
+  .orb:hover,.orb:focus-visible{border-color:var(--cyan);box-shadow:0 0 26px rgba(34,225,255,.55);outline:none}
+  .orb.back{opacity:.2;pointer-events:none}
+  .orb.dim{opacity:.12;pointer-events:none}
+  .orb.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) backwards}
+  @keyframes pop{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+
+  .zlabel{position:absolute;top:0;left:0;padding:9px 16px;border-radius:50px;cursor:pointer;white-space:nowrap;
+     background:rgba(6,16,32,.82);backdrop-filter:blur(8px);border:1px solid rgba(34,225,255,.4);
+     color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:.83rem;font-weight:700;
+     will-change:transform,opacity;transition:border-color .2s,box-shadow .2s}
+  .zlabel:hover{border-color:var(--cyan);box-shadow:0 0 22px rgba(34,225,255,.45)}
+
+  /* Panel de detalle */
+  .space-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,90vw);background:rgba(7,16,30,.93);
+     backdrop-filter:blur(18px);border-left:1px solid rgba(34,225,255,.25);padding:30px 28px 34px;overflow-y:auto;
+     transform:translateX(105%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+  .space-panel.open{transform:none}
+  .space-panel .pclose{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;cursor:pointer;
+     background:rgba(255,255,255,.06);border:1px solid rgba(146,180,216,.2);color:var(--text);font-size:1.1rem}
+  .space-panel .pclose:hover{border-color:var(--cyan)}
+  .space-panel .pbadge{width:104px;height:104px;margin-bottom:16px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+  .space-panel h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;margin-bottom:8px;line-height:1.25}
+  .space-panel .pcat{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+     padding:5px 12px;border-radius:50px;background:rgba(34,225,255,.12);color:var(--cyan);
+     border:1px solid rgba(34,225,255,.25);margin-bottom:20px}
+  .space-panel h4{font-size:.76rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--cyan);margin:22px 0 8px;font-weight:700}
+  .space-panel p{color:var(--muted);font-size:.93rem;line-height:1.72}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{font-size:.76rem;padding:6px 12px;border-radius:50px;background:rgba(138,106,255,.13);
+        color:#bba8ff;border:1px solid rgba(138,106,255,.28)}
+  .space-panel .btn{width:100%;text-align:center;margin-top:28px}
+
+  /* Respaldo sin WebGL / lista plana */
+  .space-flat{position:absolute;inset:0;overflow-y:auto;padding:90px 6% 40px;display:none}
+  .space.no3d .space-flat{display:block}
+  .space.no3d #spaceCanvas,.space.no3d .orb,.space.no3d .space-skip{display:none}
+  .space-flat .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;max-width:900px;margin:0 auto}
+  .space-flat .fcard{background:rgba(15,28,50,.7);border:1px solid var(--line);border-radius:18px;padding:18px;
+     text-align:center;cursor:pointer;color:var(--text);font-family:inherit;transition:border-color .2s,transform .2s}
+  .space-flat .fcard:hover{border-color:var(--cyan);transform:translateY(-4px)}
+  .space-flat .fcard img{width:74px;height:74px;margin-bottom:10px}
+  .space-flat .fcard span{display:block;font-size:.82rem;font-weight:600;line-height:1.35}
+
+  @media(max-width:760px){
+    .orb{width:58px;height:58px}
+    .space-panel{top:auto;width:100%;max-height:78vh;border-left:none;border-top:1px solid rgba(34,225,255,.25);
+       border-radius:24px 24px 0 0;transform:translateY(105%)}
+    .space-filters{bottom:14px}
+    .space-title,.space-title.pos-left,.space-title.pos-right{
+       top:64px;left:50%;right:auto;transform:translateX(-50%);width:min(92vw,460px);text-align:center;padding:12px 16px}
+    .space-title p{font-size:.82rem}
+    .zlabel{font-size:.75rem;padding:8px 13px}
+  }
+
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
   .reveal.on{opacity:1;transform:none}
 
@@ -274,6 +386,14 @@
     </div>
   </div>
 </header>
+
+<section class="launch-band">
+  <h2 class="reveal">Antes de decidirte…</h2>
+  <p class="reveal">Descubre qué puerta te abre cada certificación.</p>
+  <button class="launch-btn" id="launchBtn">
+    <span class="rk">🚀</span> ¿Aún no sabes por qué deberías capacitarte?
+  </button>
+</section>
 
 <section id="cursos">
   <div class="sec-head reveal">
@@ -566,6 +686,35 @@
   <svg viewBox="0 0 32 32"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.7c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5c-1.3-2-2-4.4-2-6.8C3.1 8.9 8.9 3.1 16 3.1S28.9 8.9 28.9 16 23.1 28.5 16 28.5zm7-9.4c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.5-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.7-.5z"/></svg>
 </a>
 
+
+<!-- ================= EXPERIENCIA ESPACIAL ================= -->
+<div class="space" id="space" role="dialog" aria-modal="true" aria-label="Explorador de certificaciones">
+  <canvas id="spaceCanvas"></canvas>
+
+  <div class="space-flat">
+    <div class="fgrid" id="flatGrid"></div>
+  </div>
+
+  <div class="space-ui">
+    <button class="space-skip" id="spaceSkip">Saltar animación</button>
+    <button class="space-close" id="spaceClose" aria-label="Cerrar">✕</button>
+
+    <div class="space-title" id="spaceTitle">
+      <h2>El universo de <span>tu carrera</span></h2>
+      <p>Toca cualquier insignia para descubrir qué te aporta</p>
+    </div>
+
+    <div class="space-filters" id="spaceFilters">
+      <button class="sf on" data-z="-1">🌍 Planeta completo</button>
+      <button class="sf" data-z="0">🤖 Mundo de la IA</button>
+      <button class="sf" data-z="1">🏢 Mundo empresarial</button>
+      <button class="sf" data-z="2">🤝 Equipos y personas</button>
+    </div>
+
+    <aside class="space-panel" id="spacePanel" aria-live="polite"></aside>
+  </div>
+</div>
+
 <button class="to-top" id="toTop" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
@@ -615,6 +764,503 @@
     const texto = encodeURIComponent(`Hola, soy ${n}. Quiero información sobre la certificación: ${c}. ${m}`);
     window.open(`https://wa.me/50258672107?text=${texto}`, '_blank');
   }
+</script>
+
+<script>
+/* ============ EXPERIENCIA ESPACIAL: mundos y certificaciones ============ */
+const ZONES = [
+  {id:'ia',   icon:'🤖', name:'Mundo de la IA',      sub:'Las tecnologías que están redefiniendo cómo se trabaja'},
+  {id:'emp',  icon:'🏢', name:'Mundo empresarial',   sub:'Las normas que sostienen, protegen y ordenan a las organizaciones'},
+  {id:'team', icon:'🤝', name:'Equipos y personas',  sub:'Las metodologías para que la gente trabaje mejor en conjunto'}
+];
+
+const CERTS = [
+/* ---------- ZONA 0: IA ---------- */
+{id:'ia-generativa',z:0,n:'Inteligencia Artificial Generativa',
+ q:'Enseña a usar profesionalmente la IA generativa: cómo funciona, qué puede hacer, dónde falla y cómo aplicarla al trabajo diario.',
+ p:'No reemplaza tu profesión, la multiplica. Quien sabe usarla entrega en una tarde lo que antes tomaba una semana. A diferencia de otras certificaciones, esta se nota desde el primer día en tu productividad.',
+ v:'Sirve en cualquier área: redactar, analizar, resumir, programar, atender clientes. Es de las pocas capacitaciones que aplica igual en contabilidad que en marketing.',
+ r:['Todas las áreas','Marketing','Atención al cliente','Recursos humanos','Analistas','Emprendedores']},
+
+{id:'riesgos-ia',z:0,n:'Gestión de Riesgos de IA',
+ q:'Enseña a identificar y controlar lo que puede salir mal con la inteligencia artificial: sesgos, errores, fuga de datos y decisiones sin supervisión.',
+ p:'Mientras todos aprenden a usar la IA, muy pocos saben evaluarla. Ese es el espacio vacío: ser quien puede decir con criterio "esto sí, esto no y bajo estas condiciones" en un tema donde la mayoría solo improvisa.',
+ v:'Ya hay empresas con problemas legales y de reputación por decisiones automatizadas mal supervisadas. Prevenir eso vale mucho más que corregirlo.',
+ r:['Cumplimiento','Auditoría','Legal','Gobierno de datos','Banca','Seguros','Recursos humanos']},
+
+{id:'iso42001-foundation',z:0,n:'ISO/IEC 42001 Foundation',
+ q:'La primera norma internacional para gestionar la inteligencia artificial de forma responsable dentro de una organización.',
+ p:'Es la certificación más nueva del catálogo, y ahí está la oportunidad: hay muy pocos profesionales certificados en el mundo. Llegar temprano a una norma que apenas se está adoptando es la forma más rápida de volverse referente.',
+ v:'Las empresas ya están usando IA sin reglas claras. En cuanto lleguen las auditorías y regulaciones, van a necesitar con urgencia a alguien que sepa gobernarla.',
+ r:['Gobierno de datos','Cumplimiento','Legal y regulatorio','Transformación digital','Empresas adoptando IA']},
+
+{id:'blockchain',z:0,n:'Blockchain',
+ q:'Explica cómo funciona la tecnología blockchain, los contratos inteligentes y sus usos empresariales más allá de las criptomonedas.',
+ p:'Te da criterio real sobre un tema saturado de ruido. Poder explicar con claridad dónde aporta valor y dónde no te distingue en conversaciones donde casi todos hablan de oídas.',
+ v:'Trazabilidad de productos, pagos transfronterizos, remesas y verificación de documentos son aplicaciones con impacto directo en la región.',
+ r:['Fintech','Logística y cadena de suministro','Banca','Pagos y remesas','Innovación']},
+
+/* ---------- ZONA 1: EMPRESARIAL ---------- */
+{id:'iso27001-foundation',z:1,n:'ISO 27001 Foundation',
+ q:'La puerta de entrada al mundo de la seguridad de la información: cómo una organización protege sus datos de forma ordenada y verificable.',
+ p:'Es el idioma común de la seguridad. Sin esta base no puedes explicar qué es un activo de información, un riesgo o un control. Con ella dejas de ser "el que sabe de computadoras" y pasas a ser alguien que entiende cómo se protege el negocio.',
+ v:'Cada vez más contratos exigen que el proveedor demuestre buenas prácticas de seguridad. Quien tiene esta base es a quien le encargan responder esos requisitos.',
+ r:['Analista de TI','Soporte técnico','Administración','Banca y seguros','Salud','Call centers y BPO']},
+
+{id:'iso27001-lead-implementer',z:1,n:'ISO 27001 Lead Implementer',
+ q:'Te enseña a construir desde cero el sistema de gestión de seguridad de una empresa y dejarlo listo para certificar.',
+ p:'Es la diferencia entre saber la teoría y poder ejecutarla. Una empresa que quiere certificarse necesita a alguien que dirija ese proyecto completo. Ese rol se contrata caro porque hay pocos que lo hayan hecho de principio a fin.',
+ v:'Certificarse en ISO 27001 se ha vuelto requisito para vender a clientes internacionales y participar en licitaciones. Quien lidera ese proyecto se vuelve pieza clave.',
+ r:['Oficial de seguridad','Consultor independiente','Jefe de TI','Fintech y software','Exportadores de servicios']},
+
+{id:'iso27001-lead-auditor',z:1,n:'ISO 27001 Lead Auditor',
+ q:'Te forma para auditar sistemas de seguridad de la información aplicando las reglas internacionales de auditoría.',
+ p:'Abre una profesión, no solo un puesto. Un auditor líder puede trabajar dentro de una empresa, para una casa certificadora o de forma independiente evaluando a terceros — y esa independencia es lo que permite cobrar por proyecto.',
+ v:'Toda empresa certificada debe auditarse periódicamente, y además auditar a sus propios proveedores. Es una necesidad que se repite todos los años.',
+ r:['Auditor interno y externo','Cumplimiento','Consultoría','Casas certificadoras','Corporativos']},
+
+{id:'iso9001-lead-auditor',z:1,n:'ISO 9001:2015 Lead Auditor',
+ q:'Te capacita para auditar sistemas de gestión de calidad, la norma más difundida del mundo empresarial.',
+ p:'La calidad se audita en absolutamente todos los sectores: fábricas, hospitales, constructoras, gobierno, servicios. Es la certificación con el mercado laboral más amplio, porque no te encierra en una industria.',
+ v:'Donde hay procesos y clientes exigentes hace falta alguien que verifique que lo prometido se cumple. Ese perfil sostiene contratos y evita pérdidas por reprocesos.',
+ r:['Gerente de calidad','Auditor interno','Mejora continua','Manufactura','Alimentos','Construcción','Sector público']},
+
+{id:'iso22301-foundation',z:1,n:'ISO 22301 — Continuidad del Negocio',
+ q:'Enseña a preparar a una organización para seguir operando cuando ocurre lo inesperado: un desastre natural, un ciberataque o una caída prolongada de sistemas.',
+ p:'Todos planean para cuando las cosas salen bien; pocos saben planear para cuando salen mal. Esta certificación te vuelve la persona que tiene el plan cuando nadie más lo tiene — y esos son los momentos que se recuerdan en una carrera.',
+ v:'En una región expuesta a sismos, tormentas y cortes de energía, la continuidad no es teoría. Una hora de operación detenida puede costar más que años de capacitación.',
+ r:['Gestión de riesgos','Operaciones','Continuidad y crisis','Banca','Telecomunicaciones','Logística']},
+
+{id:'iso20000-lead-auditor',z:1,n:'ISO 20000 Lead Auditor',
+ q:'Te forma para auditar la gestión de servicios de TI: mesas de ayuda, niveles de servicio, incidentes y cambios.',
+ p:'Complementa perfectamente a quien ya trabaja en soporte o infraestructura. Te saca del rol de apagar incendios y te lleva al de evaluar y diseñar cómo debería funcionar el servicio.',
+ v:'Las empresas que tercerizan su TI necesitan comprobar que el proveedor cumple lo pactado. Auditar esos acuerdos es una habilidad que se paga bien.',
+ r:['Gestión de servicios TI','Mesa de ayuda','Proveedores de TI','Outsourcing','Telecomunicaciones']},
+
+{id:'cybersecurity',z:1,n:'Lead Cybersecurity Professional',
+ q:'Forma el perfil de liderazgo en ciberseguridad: amenazas, gestión de riesgos, marcos de defensa y respuesta a incidentes.',
+ p:'La ciberseguridad tiene un déficit mundial de profesionales: sobran vacantes y falta gente preparada. Es de las pocas áreas donde la demanda supera la oferta de forma sostenida, y eso se refleja directo en el salario.',
+ v:'Cualquier organización con presencia digital es un objetivo. La diferencia entre un incidente controlado y una crisis pública es tener a alguien que sepa qué hacer en las primeras horas.',
+ r:['Analista y líder de ciberseguridad','SOC','Consultoría','Banca','Gobierno','Comercio electrónico']},
+
+/* ---------- ZONA 2: EQUIPOS Y PERSONAS ---------- */
+{id:'lss-white',z:2,n:'Lean Six Sigma White Belt',
+ q:'Primer contacto con la mejora de procesos: aprendes a ver el desperdicio que otros ya normalizaron.',
+ p:'Es el escalón de entrada, rápido y económico. Te da el vocabulario para participar en proyectos de mejora y decidir si quieres seguir con los siguientes niveles.',
+ v:'Cuando todo un equipo comparte el mismo lenguaje de mejora, las ideas dejan de perderse en quejas y se convierten en proyectos.',
+ r:['Cualquier colaborador','Operaciones','Servicio al cliente','Manufactura','Primer empleo']},
+
+{id:'lss-yellow',z:2,n:'Lean Six Sigma Yellow Belt',
+ q:'Te permite participar activamente en proyectos de mejora, recolectando datos y aplicando herramientas de análisis.',
+ p:'Es el punto donde dejas de opinar y empiezas a medir. Llegar a una reunión con datos en vez de percepciones cambia por completo cómo te escuchan.',
+ v:'Los equipos que miden encuentran ahorros que estaban a la vista de todos y nadie había cuantificado.',
+ r:['Supervisores','Analistas de procesos','Calidad','Manufactura','Salud','Logística']},
+
+{id:'lss-green',z:2,n:'Lean Six Sigma Green Belt',
+ q:'Te capacita para liderar proyectos completos de mejora con la metodología DMAIC y análisis estadístico.',
+ p:'Es el nivel que las empresas piden por nombre en sus vacantes. Un Green Belt no solo mejora procesos: documenta cuánto dinero ahorró, y ese número se puede llevar a la próxima negociación salarial.',
+ v:'Un solo proyecto bien ejecutado suele pagar varias veces el costo de la capacitación, y eso lo convierte en una inversión fácil de justificar ante la gerencia.',
+ r:['Líder de proyectos','Ingeniería de procesos','Mejora continua','Manufactura','Call centers','Salud','Banca']},
+
+{id:'lss-black',z:2,n:'Lean Six Sigma Black Belt',
+ q:'El nivel experto: dirige programas de mejora estratégica y forma a los demás cinturones de la organización.',
+ p:'Marca el salto de ejecutar a dirigir. Un Black Belt no atiende un proceso, atiende la estrategia de mejora de toda la empresa y forma al equipo que la ejecuta. Es de los perfiles mejor pagados en operaciones.',
+ v:'Las organizaciones que sostienen programas de mejora necesitan a alguien que priorice dónde vale la pena invertir el esfuerzo. Esa decisión mueve presupuestos completos.',
+ r:['Gerente de mejora continua','Director de operaciones','Consultoría','Corporativos','Servicios financieros']},
+
+{id:'scrum-po',z:2,n:'Scrum Product Owner',
+ q:'Forma al responsable de decidir qué construye un equipo ágil y en qué orden, para maximizar el valor entregado.',
+ p:'Es el puente entre el negocio y quienes desarrollan. Si vienes del lado del negocio, te enseña a hacerte entender por tecnología; si vienes de tecnología, te acerca a las decisiones que definen el producto.',
+ v:'Los proyectos no fracasan solo por programar mal, sino por construir lo que nadie necesitaba. Un buen Product Owner evita ese desperdicio.',
+ r:['Product Owner','Líder de producto','Proyectos','Marketing digital','Startups','Software y TI']}
+];
+
+(function(){
+  const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  const WA='50258672107';
+  const overlay=document.getElementById('space');
+  const canvas =document.getElementById('spaceCanvas');
+  const panel  =document.getElementById('spacePanel');
+  const titleEl=document.getElementById('spaceTitle');
+  const filters=document.getElementById('spaceFilters');
+  const skipBtn=document.getElementById('spaceSkip');
+  const uiLayer=overlay.querySelector('.space-ui');
+  const reduce =window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const PR=8, BR=9.4, LR=9.9;
+  const D2R=Math.PI/180;
+  /* Territorios vistos de frente: superior-izq (IA), superior-der (empresarial), inferior (equipos) */
+  const ZC=[150,30,270];                     /* centro angular de cada territorio */
+  const ZB=[90,210,330];                     /* fronteras: forman la "Y" */
+  const LRO=[40,40,34], LFI=[168,12,270];     /* posición de cada etiqueta dentro de su territorio */
+  const ROWS=[ [{ro:33,n:2},{ro:57,n:2}],
+               [{ro:27,n:2},{ro:47,n:3},{ro:64,n:2}],
+               [{ro:33,n:2},{ro:57,n:3}] ];
+
+  let three=null,renderer,scene,camera,planetGroup,planet,glowA,glowB,rocket,flame,stars;
+  let orbs=[],labels=[],raf=null,phase='idle',t0=0,ready=false,seen=false;
+  let activeZone=-1,dFar=0,dNear=0;
+  const cam={x:0,y:0,z:0}, camT={x:0,y:0,z:0};
+
+  const isMobile=()=>window.innerWidth<760;
+  const smooth=(a,b,t)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x);};
+  /* punto en la esfera: ro = distancia angular al centro de la cara visible, fi = giro alrededor del eje de vista */
+  function pos(ro,fi,R){
+    const s=Math.sin(ro*D2R);
+    return new three.Vector3(s*Math.cos(fi*D2R)*R, s*Math.sin(fi*D2R)*R, Math.cos(ro*D2R)*R);
+  }
+
+  /* ---------- Panel ---------- */
+  function openPanel(c){
+    const msg=encodeURIComponent('Hola, quiero información sobre la certificación: '+c.n);
+    panel.innerHTML='<button class="pclose" aria-label="Cerrar detalle">✕</button>'+
+      '<img class="pbadge" src="img/'+c.id+'.webp" alt="Insignia '+c.n+'">'+
+      '<h3>'+c.n+'</h3><span class="pcat">'+ZONES[c.z].icon+' '+ZONES[c.z].name+'</span>'+
+      '<h4>¿Qué es?</h4><p>'+c.q+'</p><h4>Por qué te sirve</h4><p>'+c.p+'</p>'+
+      '<h4>Dónde genera valor</h4><p>'+c.v+'</p>'+
+      '<div class="chips">'+c.r.map(x=>'<span class="chip">'+x+'</span>').join('')+'</div>'+
+      '<a class="btn btn-grad" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">Quiero esta certificación 💬</a>';
+    panel.classList.add('open'); panel.scrollTop=0;
+    panel.querySelector('.pclose').onclick=()=>panel.classList.remove('open');
+  }
+  function buildFlat(){
+    const g=document.getElementById('flatGrid');
+    if(g.dataset.done) return; g.dataset.done=1;
+    g.innerHTML=ZONES.map((z,i)=>
+      '<h3 style="grid-column:1/-1;font-family:Space Grotesk,sans-serif;font-size:1.05rem;margin:18px 0 4px">'+z.icon+' '+z.name+'</h3>'+
+      CERTS.filter(c=>c.z===i).map(c=>'<button class="fcard" data-id="'+c.id+'"><img src="img/'+c.id+'.webp" alt=""><span>'+c.n+'</span></button>').join('')).join('');
+    g.querySelectorAll('.fcard').forEach(b=>b.onclick=()=>openPanel(CERTS.find(c=>c.id===b.dataset.id)));
+  }
+  function buildOrbs(){
+    if(orbs.length) return;
+    CERTS.forEach(c=>{
+      const b=document.createElement('button');
+      b.className='orb'; b.style.opacity=0; b.style.pointerEvents='none';
+      b.setAttribute('aria-label',c.n);
+      b.innerHTML='<img src="img/'+c.id+'.webp" alt="">';
+      b.onclick=()=>openPanel(c);
+      uiLayer.appendChild(b); orbs.push({el:b,cert:c,anchor:null});
+    });
+    ZONES.forEach((z,i)=>{
+      const l=document.createElement('button');
+      l.className='zlabel'; l.style.opacity=0; l.style.pointerEvents='none';
+      l.textContent=z.icon+'  '+z.name;
+      l.onclick=()=>selectZone(i);
+      uiLayer.appendChild(l); labels.push({el:l,zone:i,anchor:null,isLabel:true});
+    });
+  }
+
+  /* ================= TEXTURA: 3 territorios ================= */
+  function layerCanvas(W,H){const c=document.createElement('canvas');c.width=W;c.height=H;return c;}
+
+  /* --- IA: circuitos y nodos --- */
+  function artIA(x,W,H){
+    const g=x.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#160b40'); g.addColorStop(.5,'#2e1580'); g.addColorStop(1,'#140a38');
+    x.fillStyle=g; x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(160,130,255,.65)'; x.lineWidth=3; x.lineJoin='round'; x.lineCap='round';
+    for(let i=0;i<150;i++){
+      const sx=Math.random()*W, sy=Math.random()*H;
+      const dx=(Math.random()>.5?1:-1)*(40+Math.random()*90), dy=(Math.random()>.5?1:-1)*(35+Math.random()*80);
+      x.beginPath(); x.moveTo(sx,sy); x.lineTo(sx+dx,sy); x.lineTo(sx+dx,sy+dy); x.stroke();
+      x.fillStyle='rgba(190,170,255,.95)';
+      x.beginPath(); x.arc(sx+dx,sy+dy,5,0,7); x.fill();
+      x.beginPath(); x.arc(sx,sy,4,0,7); x.fill();
+    }
+  }
+  /* --- Empresarial: ciudad y torres --- */
+  function artEmp(x,W,H){
+    const g=x.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#03182e'); g.addColorStop(.5,'#0b4272'); g.addColorStop(1,'#03172c');
+    x.fillStyle=g; x.fillRect(0,0,W,H);
+    for(let row=0;row<7;row++){
+      const base=70+row*72;
+      for(let i=0;i<34;i++){
+        const w=14+Math.random()*30, h=26+Math.random()*62, px=Math.random()*W;
+        x.fillStyle='rgba(40,150,235,.32)'; x.fillRect(px,base-h,w,h);
+        x.fillStyle='rgba(120,215,255,.8)';
+        for(let k=0;k<6;k++){ if(Math.random()>.45) x.fillRect(px+4+((k%2)*10), base-h+7+Math.floor(k/2)*13, 5, 6); }
+      }
+      x.strokeStyle='rgba(60,170,255,.22)'; x.lineWidth=2;
+      x.beginPath(); x.moveTo(0,base); x.lineTo(W,base); x.stroke();
+    }
+  }
+  /* --- Equipos: red de personas conectadas --- */
+  function artTeam(x,W,H){
+    const g=x.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#04251f'); g.addColorStop(.5,'#0a4b45'); g.addColorStop(1,'#042320');
+    x.fillStyle=g; x.fillRect(0,0,W,H);
+    const pts=[];
+    for(let i=0;i<130;i++) pts.push({x:Math.random()*W, y:Math.random()*H});
+    x.strokeStyle='rgba(46,230,192,.30)'; x.lineWidth=2;
+    pts.forEach((p,i)=>pts.forEach((q,j)=>{
+      if(j<=i) return;
+      if(Math.hypot(p.x-q.x,p.y-q.y)<95){ x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke(); }
+    }));
+    x.fillStyle='rgba(46,230,192,.95)';
+    pts.forEach(p=>{
+      x.beginPath(); x.arc(p.x,p.y-8,6,0,7); x.fill();
+      x.beginPath(); x.arc(p.x,p.y+8,10,Math.PI,0); x.fill();
+    });
+  }
+  function planetTexture(){
+    const W=1024,H=512;
+    const arts=[artIA,artEmp,artTeam].map(fn=>{
+      const c=layerCanvas(W,H); fn(c.getContext('2d'),W,H); return c.getContext('2d').getImageData(0,0,W,H).data;
+    });
+    const out=layerCanvas(W,H), ox=out.getContext('2d'), img=ox.createImageData(W,H), D=img.data;
+    const nb=ZB.map(b=>[-Math.sin(b*D2R),Math.cos(b*D2R)]);   /* normales de las fronteras */
+    const db=ZB.map(b=>[Math.cos(b*D2R),Math.sin(b*D2R)]);    /* dirección de cada frontera */
+    const cc=ZC.map(c=>[Math.cos(c*D2R),Math.sin(c*D2R)]);
+    const GW=0.055;
+    for(let j=0;j<H;j++){
+      const th=(j+.5)/H*Math.PI, st=Math.sin(th), ct=Math.cos(th);
+      for(let i=0;i<W;i++){
+        const a=(i+.5)/W*Math.PI*2;
+        const px=-Math.cos(a)*st, py=ct;                       /* coordenadas X,Y del punto en la esfera */
+        let zi=0,best=-2;
+        for(let k=0;k<3;k++){ const d=px*cc[k][0]+py*cc[k][1]; if(d>best){best=d;zi=k;} }
+        const o=(j*W+i)*4, src=arts[zi];
+        let r=src[o],g=src[o+1],b=src[o+2];
+        let dmin=9;
+        for(let k=0;k<3;k++){
+          if(px*db[k][0]+py*db[k][1]<=0) continue;             /* solo el semiplano correcto: media línea, no diámetro */
+          const d=Math.abs(px*nb[k][0]+py*nb[k][1]); if(d<dmin) dmin=d;
+        }
+        if(dmin<GW){
+          const w=1-dmin/GW, e=w*w;
+          r+= (250-r)*e*.92; g+=(252-g)*e*.92; b+=(255-b)*e*.92;
+        }
+        const pole=Math.abs(ct);
+        if(pole>.72){ const f=(pole-.72)/.28*.85; r*=1-f; g*=1-f; b*=1-f; }
+        D[o]=r; D[o+1]=g; D[o+2]=b; D[o+3]=255;
+      }
+    }
+    ox.putImageData(img,0,0);
+    return new three.CanvasTexture(out);
+  }
+
+  /* ================= Escena ================= */
+  function buildScene(){
+    renderer=new three.WebGLRenderer({canvas,antialias:!isMobile(),alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,isMobile()?1.5:2));
+    scene=new three.Scene();
+    camera=new three.PerspectiveCamera(55,1,0.1,3000);
+    scene.add(new three.AmbientLight(0x8ea6c8,1.55));
+    const k=new three.DirectionalLight(0xe4f4ff,1.15); k.position.set(-6,10,40); scene.add(k);
+    const r=new three.DirectionalLight(0x8a6aff,.45);  r.position.set(22,-14,-14); scene.add(r);
+
+    planetGroup=new three.Group(); scene.add(planetGroup);
+    planet=new three.Mesh(new three.SphereGeometry(PR,72,54),
+      new three.MeshStandardMaterial({map:planetTexture(),roughness:.92,metalness:.05}));
+    planetGroup.add(planet);
+
+    /* fronteras nítidas sobre la superficie */
+    ZB.forEach(b=>{
+      const pts=[];
+      for(let t=0;t<=90;t+=1.5) pts.push(pos(t,b,PR*1.006));
+      const ln=new three.Line(new three.BufferGeometry().setFromPoints(pts),
+        new three.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.85}));
+      planetGroup.add(ln);
+    });
+
+    glowA=new three.Mesh(new three.SphereGeometry(PR*1.05,48,32),
+      new three.MeshBasicMaterial({color:0x22e1ff,transparent:true,opacity:.09,side:three.BackSide}));
+    glowB=new three.Mesh(new three.SphereGeometry(PR*1.19,40,28),
+      new three.MeshBasicMaterial({color:0x2f7bff,transparent:true,opacity:.045,side:three.BackSide}));
+    scene.add(glowA,glowB);
+
+    ZONES.forEach((z,zi)=>{
+      const list=CERTS.map((c,i)=>({c,i})).filter(o=>o.c.z===zi);
+      let idx=0;
+      ROWS[zi].forEach(row=>{
+        const step=row.ro>=50?40:32;
+        for(let j=0;j<row.n&&idx<list.length;j++,idx++){
+          const fi=ZC[zi]+(j-(row.n-1)/2)*step;
+          const a=new three.Object3D(); a.position.copy(pos(row.ro,fi,BR));
+          planetGroup.add(a); orbs[list[idx].i].anchor=a;
+        }
+      });
+      const la=new three.Object3D(); la.position.copy(pos(LRO[zi],LFI[zi],LR));
+      planetGroup.add(la); labels[zi].anchor=la;
+    });
+
+    const N=isMobile()?900:1900,p=new Float32Array(N*3);
+    for(let i=0;i<N;i++){p[i*3]=(Math.random()-.5)*900;p[i*3+1]=(Math.random()-.5)*900;p[i*3+2]=(Math.random()-.5)*900;}
+    const sg=new three.BufferGeometry(); sg.setAttribute('position',new three.BufferAttribute(p,3));
+    stars=new three.Points(sg,new three.PointsMaterial({color:0xdff2ff,size:1.5,sizeAttenuation:true,transparent:true,opacity:.85}));
+    scene.add(stars);
+
+    rocket=new three.Group();
+    const silver=new three.MeshStandardMaterial({color:0xdfe9f4,roughness:.35,metalness:.75});
+    const cyan  =new three.MeshStandardMaterial({color:0x22e1ff,roughness:.3,metalness:.6});
+    const body=new three.Mesh(new three.CylinderGeometry(.72,.72,3.4,24),silver);
+    const nose=new three.Mesh(new three.ConeGeometry(.72,1.5,24),cyan); nose.position.y=2.45;
+    const bs2=new three.Mesh(new three.CylinderGeometry(.78,.62,.5,24),cyan); bs2.position.y=-1.85;
+    rocket.add(body,nose,bs2);
+    for(let i=0;i<3;i++){
+      const fin=new three.Mesh(new three.ConeGeometry(.42,1.2,4),cyan), a=i/3*Math.PI*2;
+      fin.position.set(Math.cos(a)*.78,-1.5,Math.sin(a)*.78);
+      fin.rotation.z=-Math.cos(a)*.5; fin.rotation.x=Math.sin(a)*.5; rocket.add(fin);
+    }
+    const win=new three.Mesh(new three.SphereGeometry(.3,18,14),new three.MeshBasicMaterial({color:0x9be8ff}));
+    win.position.set(0,.85,.66); rocket.add(win);
+    flame=new three.Mesh(new three.ConeGeometry(.62,2.4,20),
+      new three.MeshBasicMaterial({color:0x7fdcff,transparent:true,opacity:.9,blending:three.AdditiveBlending}));
+    flame.position.y=-3.2; flame.rotation.z=Math.PI; rocket.add(flame);
+    scene.add(rocket);
+
+    resize();
+    window.addEventListener('resize',resize);
+  }
+
+  function distFor(fit){const h=fit/Math.tan(camera.fov*Math.PI/360);return Math.max(h,h/camera.aspect);}
+  function resize(){
+    if(!renderer) return;
+    const w=overlay.clientWidth,h=overlay.clientHeight;
+    if(!w||!h) return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    dFar =distFor(isMobile()?13.2:12.2);
+    dNear=distFor(isMobile()?8.6:7.8);
+    if(!cam.z){cam.z=dFar;camT.z=dFar;} else setCamTarget();
+    camera.updateProjectionMatrix();
+  }
+  function setCamTarget(){
+    if(activeZone<0){ camT.x=0; camT.y=1.8; camT.z=dFar; }   /* baja el planeta: deja libre la franja del título */
+    else{
+      const f=pos(44,ZC[activeZone],1);
+      camT.x=f.x*PR*.92; camT.y=f.y*PR*.92; camT.z=dNear;
+    }
+  }
+  const TPOS=['pos-left','pos-right','pos-top'];       /* cada territorio manda su título a su propio lado */
+  function selectZone(z){
+    activeZone=z; setCamTarget();
+    titleEl.classList.remove('pos-left','pos-right','pos-top');
+    if(z>=0){
+      titleEl.innerHTML='<h2>'+ZONES[z].icon+' <span>'+ZONES[z].name+'</span></h2><p>'+ZONES[z].sub+'</p>';
+      titleEl.classList.add(TPOS[z]);
+      let k=0;
+      orbs.forEach(o=>{
+        o.el.classList.remove('pop');
+        if(o.cert.z===z){ const d=k++; void o.el.offsetWidth; setTimeout(()=>o.el.classList.add('pop'),d*70); }
+      });
+    } else {
+      titleEl.innerHTML='<h2>El universo de <span>tu carrera</span></h2><p>Elige un territorio para explorarlo de cerca</p>';
+      orbs.forEach(o=>o.el.classList.remove('pop'));
+    }
+    filters.querySelectorAll('.sf').forEach(b=>b.classList.toggle('on',+b.dataset.z===z));
+    panel.classList.remove('open');
+  }
+
+  const tmp={};
+  function layout(){
+    const w=overlay.clientWidth,h=overlay.clientHeight;
+    if(!tmp.v){tmp.v=new three.Vector3();}
+    const zoomS=Math.max(.62,Math.min(1.45,dFar/cam.z));
+    const bs=isMobile()?58:78;
+    const place=(it,baseSize,dim)=>{
+      it.anchor.getWorldPosition(tmp.v);
+      const facing=tmp.v.z/tmp.v.length();
+      tmp.v.project(camera);
+      const px=(tmp.v.x*.5+.5)*w, py=(-tmp.v.y*.5+.5)*h;
+      it.el.style.transform='translate('+(px-baseSize/2)+'px,'+(py-baseSize/2)+'px) scale('+zoomS+')';
+      const vis=it.isLabel?(facing>.08?1:0):smooth(.05,.3,facing);
+      const op=vis*dim;
+      it.el.style.opacity=op;
+      it.el.style.pointerEvents=op>.45?'auto':'none';
+    };
+    orbs.forEach(o=>{ if(o.anchor) place(o,bs,(activeZone>=0&&o.cert.z===activeZone)?1:0); });
+    labels.forEach(l=>{ if(l.anchor) place(l,l.el.offsetWidth||160,activeZone<0?1:0); });
+  }
+
+  function loop(){
+    raf=requestAnimationFrame(loop);
+    const t=(performance.now()-t0)/1000;
+    if(phase==='launch'){
+      const d=Math.min(t/3.4,1), e=d*d*(3-2*d);
+      rocket.position.set(e*e*10,-26+e*40,34-e*26);
+      rocket.rotation.z=-e*.55;
+      rocket.scale.setScalar(Math.max(.05,1-e*.92));
+      flame.scale.set(1+Math.sin(t*30)*.25,1.1+Math.sin(t*22)*.3,1);
+      flame.material.opacity=.9-e*.5;
+      const s=0.02+Math.pow(d,3)*0.98;
+      planetGroup.scale.setScalar(s); glowA.scale.setScalar(s); glowB.scale.setScalar(s);
+      stars.position.z=(t*90)%300-150;
+      camera.position.set(0,0,cam.z); camera.lookAt(0,0,0);
+      if(d>=1){ phase='planet'; rocket.visible=false; arrive(); }
+    } else {
+      cam.x+=(camT.x-cam.x)*.075; cam.y+=(camT.y-cam.y)*.075; cam.z+=(camT.z-cam.z)*.075;
+      camera.position.set(cam.x,cam.y,cam.z);
+      camera.lookAt(cam.x,cam.y,0);
+      stars.rotation.y+=0.0002;
+      layout();
+    }
+    renderer.render(scene,camera);
+  }
+  function arrive(){
+    titleEl.classList.add('show'); filters.classList.add('show'); skipBtn.classList.add('hide');
+    seen=true;
+  }
+  function jumpToPlanet(){
+    if(!three) return;
+    phase='planet'; if(rocket) rocket.visible=false;
+    planetGroup.scale.setScalar(1); glowA.scale.setScalar(1); glowB.scale.setScalar(1);
+    arrive();
+  }
+  function hasWebGL(){
+    try{const c=document.createElement('canvas');
+      return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}
+    catch(e){return false;}
+  }
+  function start(){
+    overlay.classList.add('open'); document.body.style.overflow='hidden';
+    buildOrbs();
+    if(!hasWebGL()){overlay.classList.add('no3d');buildFlat();titleEl.classList.add('show');filters.classList.add('show');return;}
+    loadThree(()=>{
+      if(!ready){ buildScene(); ready=true; }
+      resize(); selectZone(-1); cam.x=0; cam.y=0; panel.classList.remove('open');
+      if(reduce||seen){ jumpToPlanet(); }
+      else{
+        phase='launch'; rocket.visible=true; skipBtn.classList.remove('hide');
+        titleEl.classList.remove('show'); filters.classList.remove('show');
+        orbs.forEach(o=>{o.el.style.opacity=0;o.el.classList.remove('pop');});
+      }
+      t0=performance.now(); if(!raf) loop();
+    });
+  }
+  function close(){
+    overlay.classList.remove('open'); document.body.style.overflow='';
+    panel.classList.remove('open');
+    if(raf){cancelAnimationFrame(raf);raf=null;}
+  }
+  function loadThree(cb){
+    if(window.THREE){three=window.THREE;return cb();}
+    const s=document.createElement('script'); s.src=THREE_URL;
+    s.onload=()=>{three=window.THREE;cb();};
+    s.onerror=()=>{overlay.classList.add('no3d');buildFlat();titleEl.classList.add('show');filters.classList.add('show');};
+    document.head.appendChild(s);
+  }
+  document.getElementById('launchBtn').addEventListener('click',start);
+  document.getElementById('spaceClose').addEventListener('click',close);
+  skipBtn.addEventListener('click',jumpToPlanet);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&overlay.classList.contains('open')){
+      panel.classList.contains('open')?panel.classList.remove('open'):close();
+    }
+  });
+  filters.querySelectorAll('.sf').forEach(b=>b.addEventListener('click',()=>{
+    const z=+b.dataset.z;
+    if(overlay.classList.contains('no3d')){
+      filters.querySelectorAll('.sf').forEach(x=>x.classList.toggle('on',x===b));
+      document.querySelectorAll('#flatGrid .fcard').forEach(c=>{
+        const cert=CERTS.find(x=>x.id===c.dataset.id);
+        c.style.display=(z<0||cert.z===z)?'':'none';
+      });
+      document.querySelectorAll('#flatGrid h3').forEach((hh,i)=>hh.style.display=(z<0||i===z)?'':'none');
+    } else selectZone(z);
+  }));
+})();
 </script>
 </body>
 </html>
